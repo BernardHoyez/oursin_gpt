@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#263b4a"><meta name="description" content="Extraction et mesure du contour d'un oursin fossile à partir d'une photographie.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon192.png">
+<title>oursin_gpt</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><span class="logo">◉</span><div><h1>oursin_gpt</h1><p>Contour · symétrie · coordonnées millimétriques</p></div></div></header>
+<main>
+<section class="panel intro"><b>Analyse d’un fossile photographié</b><p>Chargez une photo, calibrez l’échelle avec deux graduations de la règle, puis contrôlez le contour et son axe de symétrie avant validation.</p></section>
+<section class="panel">
+ <div class="section-title"><span>1</span><h2>Photographie</h2></div>
+ <div class="toolbar"><label class="filebtn">Choisir une photo<input id="file" type="file" accept="image/*"></label><button id="sample" class="secondary">Charger la photo exemple</button><button id="reset" class="secondary">Réinitialiser</button></div>
+ <p id="fileName" class="hint">Aucune image chargée.</p>
+ <div class="canvas-wrap"><canvas id="view" width="1000" height="700"></canvas><div id="overlayHelp">La photo apparaîtra ici.</div></div>
+ <p class="hint">L’image peut être agrandie avec les boutons +/−. Les clics de calibration se font directement sur l’image affichée.</p>
+ <div class="toolbar"><button id="zoomOut" class="secondary">−</button><button id="zoomIn" class="secondary">+</button><button id="fit" class="secondary">Ajuster</button></div>
+</section>
+<section class="panel">
+ <div class="section-title"><span>2</span><h2>Étalonnage millimétrique</h2></div>
+ <p>Choisissez deux graduations nettement identifiables sur la règle. Cliquez sur la première, puis sur la seconde et indiquez leur écart réel.</p>
+ <div class="toolbar"><button id="calibrate" class="primary">Pointer les 2 graduations</button><label class="inline">Écart réel (mm)<input id="calMm" type="number" min="0.1" step="0.1" value="10"></label></div>
+ <p id="calStatus" class="status">Échelle non définie.</p>
+</section>
+<section class="panel">
+ <div class="section-title"><span>3</span><h2>Contour et symétrie</h2></div>
+ <p>La détection automatique isole le plus grand objet sombre connecté au fond clair. Ajustez le seuil si nécessaire. L’axe proposé est estimé à partir de la forme ; vous pouvez le corriger.</p>
+ <div class="toolbar"><button id="detect" class="primary">Extraire le contour</button><label class="inline">Seuil de contraste <input id="threshold" type="range" min="12" max="130" value="42"><output id="thVal">42</output></label></div>
+ <div class="controls">
+  <label>Rotation de l’axe (°)<input id="angle" type="range" min="-45" max="45" value="0"><output id="angleVal">0°</output></label>
+  <label>Décalage horizontal (mm)<input id="shift" type="range" min="-20" max="20" step="0.1" value="0"><output id="shiftVal">0,0</output></label>
+  <label>Pas d’échantillonnage du contour (px)<input id="step" type="number" min="1" max="20" value="3"></label>
+ </div>
+ <p id="detectStatus" class="status">Contour non extrait.</p>
+</section>
+<section class="panel">
+ <div class="section-title"><span>4</span><h2>Coordonnées et validation</h2></div>
+ <p>Le point origine est l’intersection supérieure du contour avec l’axe Y. X est positif vers la droite et Y positif vers le bas. Les coordonnées sont calculées dans le repère de l’image, après correction de l’axe.</p>
+ <div class="toolbar"><button id="refresh" class="secondary">Redessiner / recalculer</button><button id="accept" class="success" disabled>Valider et enregistrer</button><button id="reject" class="danger" disabled>Refuser</button></div>
+ <p id="decision" class="status">En attente d’une extraction.</p>
+ <div class="results"><div><b id="pointCount">0</b><span>points du contour</span></div><div><b id="scaleValue">—</b><span>pixels / mm</span></div><div><b id="originValue">—</b><span>origine (px)</span></div></div>
+ <div class="table-wrap"><table><thead><tr><th>#</th><th>X (mm)</th><th>Y (mm)</th></tr></thead><tbody id="coords"><tr><td colspan="3">Aucune coordonnée calculée.</td></tr></tbody></table></div>
+ <div class="toolbar"><button id="csv" class="secondary" disabled>Exporter CSV</button><button id="json" class="secondary" disabled>Exporter JSON</button><button id="svg" class="secondary" disabled>Exporter SVG</button></div>
+ <p class="hint">La validation enregistre les données dans la mémoire locale de l’appareil et active les exports. Aucun fichier ni photo n’est envoyé à un serveur.</p>
+</section>
+</main>
+<footer>oursin_gpt · traitement local dans le navigateur</footer>
+<script src="app.js"></script>
+</body></html>
